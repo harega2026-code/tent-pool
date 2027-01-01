@@ -688,7 +688,12 @@
         showToast("اكتب اسم الغرض أولاً");
         return;
       }
-      state.categories[state.categories.length - 1].items.push({ name, price });
+     if (!state.categories || !state.categories.length) {
+  state.categories = [{ key: "general", label: "المشتريات والأغراض", items: [] }];
+}
+const lastCat = state.categories[state.categories.length - 1];
+if (!Array.isArray(lastCat.items)) lastCat.items = [];
+lastCat.items.push({ name, price });
       nameInput.value = "";
       priceInput.value = "";
       syncToFirebase();
